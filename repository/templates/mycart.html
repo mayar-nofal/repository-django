@@ -1,0 +1,118 @@
+{% extends 'base1.html' %}
+{% load static %}
+{% block content %}
+
+        
+       <div class="container-fluid page-header py-5">
+          <h1 class="text-center text-white display-6">Cart</h1>
+          <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Pages</a></li>
+            <li class="breadcrumb-item active text-white">Cart</li>
+          </ol>
+       </div>
+        <!-- Cart Page Start -->
+      
+        <div class="container-fluid py-5">
+            {% if cart_product %}
+            <div class="container py-5">
+              
+                <div class="table-responsive">
+                   
+                    <table class="table">
+                        <thead>
+                         <tr>
+                            <th scope="col">Products</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Delete</th>
+                            <th scope="col">Save</th>
+
+                          </tr>
+                        </thead>
+                        <tbody>
+                            
+                            {% for cart in cart_product %}
+                            <tr>
+                                <th scope="row">
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ cart.product.image.url }}" class="img-fluid me-5 rounded-circle" style="width: 80px; height: 80px;" alt="" alt="">
+                                    </div>
+                                </th>
+                                <td>
+                                    <p class="mb-0 mt-4">{{ cart.product.name }}</p>
+                                </td>
+                                <td>
+                                    <p class="mb-0 mt-4">{{ cart.product.price_now }} $</p>
+                                </td>
+                                <td>
+                                    
+                                <form action="{% url 'item_cart_edit' cart.pk%}" method="post">
+                                        {% csrf_token %}
+                                     <div class="input-group quantity mt-4" style="width: 100px;">
+                                        <div class="input-group-btn">
+                                            <button class="btn btn-sm btn-minus rounded-circle bg-light border"  type="button" >
+                                               <i class="fa fa-minus"></i>
+                                            </button>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm text-center border-0" value="{{ cart.quantity }}" name="quantity" id="quantity">
+                                        <div class="input-group-btn">
+                                            <button class="btn btn-sm btn-plus rounded-circle bg-light border"  type="button">
+                                                <i class="fa fa-plus"></i>
+                                            </button>
+                                            
+                                        </div>
+                                     </div>
+                                </td>            
+                                <td>
+                                    <p class="mb-0 mt-4">{{ cart.total_price }} $</p>
+                                </td>
+                                <td>
+                                    <a href="{% url 'item_cart_delete' cart.pk %}" class="btn btn-md rounded-circle bg-light border mt-4">
+                                        <i class="fa fa-times text-danger"></i>
+                                    </a>
+                                    
+                                </td>
+                                 <td>
+                                    <button class="btn btn-md rounded-circle bg-light border mt-4"  type="submit">
+                                        <i class="fa fa-check text-success"></i>
+                                    </button>
+                                 </td>
+                               </form>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-5">
+                    <input type="text" class="border-0 border-bottom rounded me-5 py-3 mb-4" placeholder="Coupon Code">
+                    <button class="btn border-secondary rounded-pill px-4 py-3 text-primary" type="button">Apply Coupon</button>
+                </div>
+                <div class="row g-4 justify-content-end">
+                    <div class="col-8"></div>
+                    <div class="col-sm-8 col-md-7 col-lg-6 col-xl-4">
+                        <div class="bg-light rounded">
+                           
+                            <div class="py-4 mb-4 border-top border-bottom d-flex justify-content-between">
+                                <h5 class="mb-0 ps-4 me-4">Total</h5>
+                                <p class="mb-0 pe-4">${{ total }}</p>
+                            </div>
+                            <button class="btn border-secondary rounded-pill px-4 py-3 text-primary text-uppercase mb-4 ms-4" type="button">Proceed Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center">
+                <h5 class="mb-0 me-4">Your cart is empty.</h5>
+                <a href="{% url 'home2' %}" class="btn border-secondary rounded-pill px-4 py-3 text-primary mt-3">Continue Shopping</a>
+            </div>
+
+            {% endif %}
+
+        </div>
+        <!-- Cart Page End -->
+{% endblock %}

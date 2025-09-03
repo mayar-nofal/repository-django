@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+
+   <!-- Navbar End -->
+
+
+        <!-- Modal Search Start -->
+        <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content rounded-0">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Search by keyword</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body d-flex align-items-center">
+                        <div class="input-group w-75 mx-auto d-flex">
+                            <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
+                            <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Search End -->
+
+
+        <!-- Single Page Header start -->
+        <div class="container-fluid page-header py-5">
+            <h1 class="text-center text-white display-6">Shop Detail</h1>
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                <li class="breadcrumb-item active text-white">Shop Detail</li>
+            </ol>
+        </div>
+        <!-- Single Page Header End -->
+
+
+        <!-- Single Product Start -->
+        <div class="container-fluid py-5 mt-5" >
+            <div class="container py-5">
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-12 col-xl-12">
+                        <div class="row g-4">
+                            
+                            
+                              
+
+                            <form  method="post" action="{% url 'add_product_post' %}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <h4 class="mb-5 fw-bold">Add new Item</h4>
+                                <div class="row g-4">
+                                  
+                                    
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Type of Product<sup>*</sup></label>
+                                            <input type="text" name="type" id="type"  class="form-control" cols="30" rows="8"  spellcheck="false" required></input>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Name of Product<sup>*</sup></label>
+                                            <input type="text" name="name" id="name"  class="form-control" cols="30" rows="8"  spellcheck="false" required></input>
+                                        </div>
+                                    </div>
+                                   
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Phone Number<sup>*</sup></label>
+                                            <input type="text" name="phone_number" id="phone_number"   class="form-control" cols="30" rows="8" spellcheck="false" required></input>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Quantity of Item<sup>*</sup></label>
+                                            <input type="number" name="quantity" id="quantity" class="form-control" cols="30" rows="8" step="1" min="0"  spellcheck="false" required></input>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Price of Item<sup>*</sup></label>
+                                            <input type="number" name="price" id="price"   class="form-control" cols="30" rows="8" step="0.01" min="0.01"  spellcheck="false" required></input>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Weight of Item<sup>*</sup></label>
+                                            <input type="number" name="weight" id="weight"  class="form-control" cols="30" rows="8" step="0.01" min="0.01"  spellcheck="false" required></input>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">City of Item<sup>*</sup></label>
+                                            <select class="form-control" name="city" id="city" style="background-color: #ffffff;" required>
+                                                <option value="" disabled selected hidden>City of items *</option>
+                                                <option value="damascus" >Damascus</option>
+                                                <option value="homs" >Homs</option>
+                                                <option value="aleppo" >Aleppo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+         
+
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Size of Item<sup>*</sup></label>
+                                            <select class="form-control"  name="size" id="size" style="background-color: #ffffff;" required >
+                                               <option value="" disabled selected hidden>Size of items *</option>
+                                               <option value="small" >Small</option>
+                                               <option value="medium" >Medium</option>
+                                               <option value="big" >Big</option>
+                                            </select>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-12">
+                                        <div class="form-item">
+                                            <label class="form-label my-3">Origin of Item<sup>*</sup></label>
+                                            <select class="form-control"  name="origin" id="origin"  style="background-color: #ffffff;" required>
+                                               <option value="" disabled selected hidden>Origin of items *</option>
+                                               <option value="syria" >Syria</option>
+                                               <option value="lebanon" >Lebanon</option>
+                                               <option value="jordan" >Jordan</option>
+                                               <option value="iraq" >Iraq</option>
+                                               <option value="saudi arabic" >Saudi arabic</option>
+                                            </select>
+
+                                        </div>
+                                    </div>
+
+                                     
+                                    <div class="col-lg-12">
+                                        <label class="form-label my-3">Date of Item<sup>*</sup></label>
+                                        <div class="form-item"  style="background-color: #ffffff;">
+                                            <input type="date" id="date" name ="date"  class="form-control"  style="background-color: #ffffff;" cols="30" rows="8" placeholder="Image *" spellcheck="false" required></input>
+                                        </div>
+
+                                    </div>
+                                   
+
+                                    
+                                    <div class="col-lg-12">
+                                  
+                                        <div class="form-label my-3" style="background-color: #ffffff;">
+                                          
+                                    
+                                            <input type="file" id="image" name="image" value="{{ item.image.url }}" class="form-control" style="background-color: #ffffff;" placeholder="Upload a new image" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <label class="form-label my-3">Description of Item<sup>*</sup></label>
+                                        <div class="form-item">
+                                            <textarea name="description" id="description"  class="form-control" cols="30" rows="8" spellcheck="false" required></textarea>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-12">
+                                        <div class="d-flex justify-content-between py-3 mb-5">
+                                           
+                                            <a href="{% url 'home' %}" class="btn border border-secondary text-primary rounded-pill px-4 py-3">Back to search</a>
+                                            <button type="submit" class="btn border border-secondary text-primary rounded-pill px-4 py-3">Save changes</button>
+                              
+                                        </div>
+                                    </div>
+
+                                    
+                                </div>
+                            </form>
+                            
+                        </div>
+
+                   
+                 
+       
+                  
+      
+                        
+   
+               
+                        </div>
+                    </div>
+              </div>  
+             </div>
+                
+				
+				
+				
+            </div>
+        </div>
+        <!-- Single Product End -->
+    
+
+{% endblock %}
+
+
+

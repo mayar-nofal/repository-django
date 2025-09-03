@@ -1,0 +1,64 @@
+{% extends 'base3.html' %}
+
+{% load static %}
+
+
+
+
+{% block content %}
+    
+  
+
+<div class="container-fluid contact py-5" style="width: 600px;">
+  <div class="container py-5">
+      <div class="p-5 bg-light rounded">
+          <div class="row g-4">
+             
+              <div class="text-center mx-auto" style="max-width: 700px;">
+                      <h1 class="text-primary">Sign In</h1>
+                      
+             </div>
+          
+              
+              <div class="form" >
+                
+                  <form method="POST" method="POST" action="{% url 'login_val' %}">
+                      {% csrf_token %}
+                      <input type="email"class="w-100 form-control border-0 py-3 mb-4" placeholder="Email" name="email" id="email" required>
+                      <input type="password" class="w-100 form-control border-0 py-3 mb-4" placeholder="Password" name="password" id="password" required>
+                     
+                      
+                   
+                      <button class="w-100 btn form-control border-secondary py-3 bg-white text-primary " type="submit">Submit</button>
+                      
+                      <p style="text-align: center; margin-top: 15px;">
+                        Don't have an account?<a href="{% url 'register' %}">Register here</a>
+    
+                      </p>
+                      <p style="text-align: center; margin-top: 15px;">
+                        forget the password?<a href="{% url 'reset' %}?email={{ email }}">click here</a>
+    
+                      </p>
+
+                  </form>
+                 
+    
+
+
+                  {% if messages %}
+                    <ul>
+                      {% for message in messages %}
+                        <li style="color: red;">{{ message }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+       
+              
+              </div>
+            
+          </div>
+      </div>
+  </div>
+</div>
+<!-- Contact End -->
+{% endblock %}

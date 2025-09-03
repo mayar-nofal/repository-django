@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+
+
+{% block content %}
+
+
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Reset Password</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+        <li class="breadcrumb-item active text-white">Reset Password</li>
+    </ol>
+</div>
+    
+
+<div class="container-fluid contact py-5" >
+    <div class="container py-5">
+        <div class="p-5 bg-light rounded">
+            <div class="row g-4">
+               
+                <div class="text-center mx-auto" style="max-width: 700px;">
+                        <h1 class="text-primary">Reset Password Again</h1>
+                        
+               </div>
+            
+                
+                <div class="form" >
+                  
+                    <form method="POST" method="POST" action="{% url 'changepassword' %}">
+                        {% csrf_token %}
+                          
+                        <input type="password" class="w-100 form-control border-0 py-3 mb-4"  name="password" class="form-control" id="password" placeholder="password"required>
+                        <input type="password" class="w-100 form-control border-0 py-3 mb-4" name="newpassword" id="newpassword" placeholder="new password" required>
+
+                        <input type="password" class="w-100 form-control border-0 py-3 mb-4" name="newpasswordagain"  id="newpasswordagain" placeholder="new password again" required>
+                        
+                        
+                        <button class="w-100 btn form-control border-secondary py-3 bg-white text-primary" type="submit">Save</button>
+                       
+       
+                 
+  
+                    </form>
+                   
+      
+  
+  
+                    {% if messages %}
+                      <ul>
+                        {% for message in messages %}
+                          <li style="color: red;">{{ message }}</li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+         
+                
+                </div>
+              
+            </div>
+        </div>
+    </div>
+  </div>
+  <!-- Contact End -->
+  {% endblock %}
+  

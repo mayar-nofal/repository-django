@@ -1,0 +1,30 @@
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container1 mt-5">
+    <h2 class="mb-3">Scrollable Items</h2>
+    <div class="scroll-container">
+  
+      <!-- Item 1 -->
+    {% if comments %}
+     {% for com in comments %}
+      <div class="item">
+        <strong>Name:</strong> {{ com.user.first_name }} {{ com.user.last_name }}<br>
+        <strong>Type:</strong> {{ com.created_at|date:"M d, Y H:i"  }}<br>
+        <p class="card-text mt-2">{{ com.content }}</p>
+   
+     
+      </div>
+      {% endfor %}
+    {% endif %}
+  
+ 
+  </div>
+  </div>
+   {% endblock %}
+
+
